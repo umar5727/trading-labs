@@ -1,0 +1,5 @@
+# excluded 4/8 symbols — 2026-12-19 18:01 UTC
+RELIANCE: ROCE 10.3% < 15.0%
+HDFCBANK: debt/equity: no data; ROCE 7.0% < 15.0%
+ABB: operating cash flow not consistently positive (last 3yr): [-44, 1332, 1220]
+TITAN: debt/equity 1.51 > 0.5; operating cash flow not consistently positive (last 3yr): [1695, -541, 5590]

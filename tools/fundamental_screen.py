@@ -169,54 +169,80 @@ def fetch_equity_list() -> dict[str, dict]:
 
 # ---------------------------------------------------------------- screener.in parser
 
-def _find_ratio(html: str, label: str) -> float | None:
-    """Extract a ratio value from the screener.in page by its label text."""
-    # screener.in renders ratios in <li> tags like:
-    # <li> <span class="name">Debt to equity</span> <span class="value">0.47</span> </li>
+def _num(text: str) -> float | None:
+    """Parse a number from screener.in cell text, handling commas and &nbsp;."""
+    t = re.sub(r'[&nbsp;\s,]', '', text.replace('&nbsp;', '')).strip()
+    try:
+        return float(t)
+    except ValueError:
+        return None
+
+
+def _top_ratio(html: str, label: str) -> float | None:
+    """Extract a value from screener.in's top-ratios summary boxes.
+    Structure: <span class="name">ROCE</span> ... <span class="number">10.3</span>
+    """
     pattern = re.compile(
-        re.escape(label) + r"[^<]*</span>\s*<span[^>]*>\s*([\d,\.]+)\s*</span>",
-        re.IGNORECASE,
+        r'<span class="name">\s*' + re.escape(label) + r'\s*</span>.*?'
+        r'<span class="number">\s*([\d,\.]+)\s*</span>',
+        re.DOTALL | re.IGNORECASE,
     )
     m = pattern.search(html)
     if m:
-        try:
-            return float(m.group(1).replace(",", ""))
-        except ValueError:
-            pass
-    # Alternative: table format used in some views
-    pattern2 = re.compile(
-        r"<td[^>]*>" + re.escape(label) + r"[^<]*</td>\s*<td[^>]*>\s*([\d,\.]+)\s*</td>",
-        re.IGNORECASE,
-    )
-    m2 = pattern2.search(html)
-    if m2:
-        try:
-            return float(m2.group(1).replace(",", ""))
-        except ValueError:
-            pass
+        return _num(m.group(1))
     return None
 
 
+def _section_rows(html: str, section_id: str) -> dict[str, list[float]]:
+    """Extract all labelled rows from a screener.in section table.
+    Returns {row_label: [values_newest_first]}.
+    Keys have &nbsp; stripped. Values are floats (non-numeric cells skipped).
+    """
+    start = html.find(f'id="{section_id}"')
+    if start < 0:
+        return {}
+    end = html.find('</section>', start)
+    section = html[start: end if end > 0 else start + 50000]
+
+    rows: dict[str, list[float]] = {}
+    for row_match in re.finditer(
+        r'<tr[^>]*>\s*<td[^>]*>(.*?)</td>((?:\s*<td[^>]*>.*?</td>)*)\s*</tr>',
+        section, re.DOTALL
+    ):
+        raw_label = re.sub(r'<[^>]+>', '', row_match.group(1))
+        label = re.sub(r'\s+', ' ', raw_label.replace('&nbsp;', ' ')).strip().rstrip('+').strip()
+        if not label:
+            continue
+        vals: list[float] = []
+        for cell in re.finditer(r'<td[^>]*>(.*?)</td>', row_match.group(2), re.DOTALL):
+            raw = re.sub(r'<[^>]+>', '', cell.group(1)).replace('&nbsp;', '')
+            # skip cells containing non-numeric text (month labels, % signs are ok)
+            clean = raw.strip().replace(',', '').replace('%', '').replace('-', '')
+            if clean and re.match(r'^[\d.]+$', clean):
+                try:
+                    vals.append(float(raw.strip().replace(',', '').replace('%', '')))
+                except ValueError:
+                    pass
+        if vals:
+            rows[label] = vals
+    return rows
+
+
 def _find_industry(html: str) -> str:
-    """Extract industry/sector from screener.in page."""
-    # screener.in: <a href="/industry/.../">Industry Name</a>
-    m = re.search(r'/industry/[^"\']+["\']>\s*([^<]+)\s*<', html, re.IGNORECASE)
+    """Extract industry from screener.in page."""
+    m = re.search(r'/industry/[^"\']+["\']>\s*([^<]+?)\s*<', html, re.IGNORECASE)
     if m:
         return m.group(1).strip()
-    # Also try sector
-    m2 = re.search(r'Sector\s*[:\-]\s*<[^>]+>([^<]+)<', html, re.IGNORECASE)
-    if m2:
-        return m2.group(1).strip()
     return ""
 
 
 def _find_name(html: str) -> str:
-    m = re.search(r'<h1[^>]*>\s*([^<]+)\s*</h1>', html, re.IGNORECASE)
+    m = re.search(r'<h1[^>]*>\s*([^<\n]+?)\s*</h1>', html, re.IGNORECASE)
     return m.group(1).strip() if m else ""
 
 
 def parse_screener_metrics(html: str, symbol: str) -> dict:
-    """Parse key financial ratios from screener.in HTML."""
+    """Parse key financial ratios from screener.in HTML using the actual page structure."""
     metrics: dict[str, object] = {
         "symbol": symbol,
         "name": _find_name(html),
@@ -224,41 +250,64 @@ def parse_screener_metrics(html: str, symbol: str) -> dict:
         "fetched_at": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
     }
 
-    # Key ratios screener.in shows in the ratios panel
-    ratio_map = {
-        "debt_equity":        ["Debt to equity", "Debt / Equity"],
-        "current_ratio":      ["Current ratio", "Current Ratio"],
-        "interest_coverage":  ["Interest Coverage", "Interest coverage"],
-        "roce_pct":           ["ROCE", "Return on Capital Employed"],
-        "roe_pct":            ["ROE", "Return on Equity"],
-        "pe_ratio":           ["P/E", "Price to Earning"],
-        "pb_ratio":           ["Price to book value", "P/B"],
-        "market_cap_cr":      ["Market Cap"],
-        "sales_growth_3y":    ["Sales growth", "Revenue Growth"],
-        "profit_growth_3y":   ["Profit growth", "Net Profit Growth"],
-        "div_yield_pct":      ["Dividend Yield"],
-    }
+    # 1. Top-ratios boxes (Market Cap, Stock P/E, ROCE, ROE, Dividend Yield, Book Value)
+    for key, label in [
+        ("roce_pct",      "ROCE"),
+        ("roe_pct",       "ROE"),
+        ("pe_ratio",      "Stock P/E"),
+        ("pb_ratio",      "Book Value"),   # will compute P/B separately if needed
+        ("div_yield_pct", "Dividend Yield"),
+        ("market_cap_cr", "Market Cap"),
+    ]:
+        val = _top_ratio(html, label)
+        if val is not None:
+            metrics[key] = val
 
-    for key, labels in ratio_map.items():
-        for label in labels:
-            val = _find_ratio(html, label)
-            if val is not None:
-                metrics[key] = val
+    # 2. Balance sheet — Borrowings and Equity to compute D/E
+    bs = _section_rows(html, "balance-sheet")
+    borrowings = bs.get("Borrowings", [])
+    equity_cap = bs.get("Equity Capital", [])
+    reserves   = bs.get("Reserves", [])
+    if borrowings and equity_cap and reserves:
+        # Use the most recent year (last value in each list)
+        b  = borrowings[-1]
+        ec = equity_cap[-1]
+        rv = reserves[-1]
+        total_equity = ec + rv
+        if total_equity > 0:
+            metrics["debt_equity"] = round(b / total_equity, 2)
+            metrics["borrowings_cr"] = round(b, 0)
+            metrics["equity_cr"]     = round(total_equity, 0)
+
+    # 3. P&L — Interest Coverage = Operating Profit / Interest
+    pl = _section_rows(html, "profit-loss")
+    op_profit_list = pl.get("Operating Profit", [])
+    interest_list  = pl.get("Interest", [])
+    if op_profit_list and interest_list:
+        # Align lists (take the shorter length, then last 5 years)
+        n = min(len(op_profit_list), len(interest_list))
+        op_last = op_profit_list[-n:]
+        int_last = interest_list[-n:]
+        ic_series = [
+            round(op / ir, 2) if ir > 0 else None
+            for op, ir in zip(op_last, int_last)
+        ]
+        metrics["interest_coverage_series"] = ic_series
+        # Use the most recent year
+        for ic in reversed(ic_series):
+            if ic is not None:
+                metrics["interest_coverage"] = ic
                 break
 
-    # Operating cash flow: screener.in shows "Cash from Operations" in the cash flow table
-    # We check if the last 3 years are positive via a simple sign check
-    ocf_matches = re.findall(
-        r'Cash from Operations.*?<td[^>]*>\s*([\-\d,\.]+)\s*</td>',
-        html, re.IGNORECASE | re.DOTALL
-    )
-    if ocf_matches:
-        try:
-            vals = [float(v.replace(",", "")) for v in ocf_matches[:3]]
-            metrics["ocf_last3_cr"] = vals
-            metrics["ocf_all_positive"] = all(v > 0 for v in vals)
-        except ValueError:
-            pass
+    # 4. Cash flows — Operating cash flow (last 3 years positive check)
+    cf = _section_rows(html, "cash-flow")
+    # screener.in label: "Cash from Operating Activity"
+    ocf_key = next((k for k in cf if "operating" in k.lower()), None)
+    if ocf_key:
+        ocf_vals = cf[ocf_key][-5:]   # last 5 years
+        metrics["ocf_series_cr"] = ocf_vals
+        metrics["ocf_all_positive"] = all(v > 0 for v in ocf_vals[-3:])
+        metrics["ocf_latest_cr"]    = ocf_vals[-1] if ocf_vals else None
 
     return metrics
 
@@ -309,8 +358,8 @@ def screen_metrics(
     if cfg_fundamental.get("require_positive_ocf", True):
         ocf_ok = metrics.get("ocf_all_positive")
         if ocf_ok is False:
-            ocf = metrics.get("ocf_last3_cr", [])
-            fails.append(f"operating cash flow not consistently positive: {ocf}")
+            ocf = metrics.get("ocf_series_cr", [])
+            fails.append(f"operating cash flow not consistently positive (last 3yr): {[round(v) for v in ocf[-3:]]}")
 
     if halal:
         # Simple Shariah check: debt/equity proxy for debt/market-cap
