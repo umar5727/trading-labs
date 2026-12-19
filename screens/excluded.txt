@@ -1,5 +1,238 @@
-# excluded 4/8 symbols — 2026-12-19 18:01 UTC
-RELIANCE: ROCE 10.3% < 15.0%
-HDFCBANK: debt/equity: no data; ROCE 7.0% < 15.0%
+# excluded 237/500 symbols — 2026-12-19 19:27 UTC
+360ONE: debt/equity 1.67 > 0.5; interest coverage 2.1x < 3.0x; ROCE 12.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [-470, -2462, -2921]
 ABB: operating cash flow not consistently positive (last 3yr): [-44, 1332, 1220]
+ACC: ROCE 11.2% < 15.0%; operating cash flow not consistently positive (last 3yr): [2995, 1711, -1364]
+ACMESOLAR: debt/equity 3.30 > 0.5; interest coverage 1.8x < 3.0x; ROCE 8.9% < 15.0%
+AUBANK: debt/equity: no data; ROCE 12.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [-1125, -1719, 884]
+AADHARHFC: debt/equity: no data; ROCE 11.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [-2550, -3027, -2808]
+AARTIIND: debt/equity 0.83 > 0.5; ROCE 6.9% < 15.0%
+AAVAS: debt/equity: no data; ROCE 9.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-1135, -1914, -1987]
+ABBOTINDIA: ROCE: no data
+ADANIENSOL: debt/equity 1.65 > 0.5; interest coverage 2.4x < 3.0x; ROCE 9.7% < 15.0%
+ADANIENT: debt/equity 1.20 > 0.5; interest coverage 2.2x < 3.0x; ROCE 5.8% < 15.0%
+ADANIGREEN: debt/equity 5.48 > 0.5; interest coverage 1.7x < 3.0x; ROCE 7.4% < 15.0%
+ADANIPORTS: debt/equity 0.65 > 0.5; ROCE 14.1% < 15.0%
+ADANIPOWER: debt/equity 0.82 > 0.5
+ABCAPITAL: debt/equity: no data; ROCE 8.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-24100, -27935, -36544]
+ABREL: debt/equity 0.80 > 0.5; interest coverage -2.4x < 3.0x; ROCE 10.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-315, -1293, 747]
+CPPLUS: operating cash flow not consistently positive (last 3yr): [-180, 27, 13]
+AEGISLOG: debt/equity 0.72 > 0.5; ROCE 13.3% < 15.0%
+AEGISVOPAK: debt/equity 0.93 > 0.5; ROCE 7.6% < 15.0%
+AETHER: ROCE 11.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-16, 100, 142]
+AFCONS: debt/equity 0.89 > 0.5; interest coverage 1.1x < 3.0x; ROCE 13.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [707, -132, -127]
+ABDL: debt/equity 0.85 > 0.5; operating cash flow not consistently positive (last 3yr): [186, -678, 362]
+ARE&M: ROCE 12.2% < 15.0%
+AMBER: debt/equity 1.08 > 0.5; interest coverage 2.9x < 3.0x; ROCE 10.3% < 15.0%
+AMBUJACEM: ROCE 5.6% < 15.0%
+ANANTRAJ: ROCE 12.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [-26, 253, -435]
+ANGELONE: debt/equity 1.14 > 0.5; ROCE 14.8% < 15.0%; operating cash flow not consistently positive (last 3yr): [-330, -1860, -4142]
+ANURAS: ROCE 7.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [59, -30, 334]
+APARINDS: operating cash flow not consistently positive (last 3yr): [-283, 1291, 968]
+APOLLOHOSP: debt/equity 0.77 > 0.5
+APOLLOTYRE: ROCE 13.9% < 15.0%
+APTUS: debt/equity: no data; operating cash flow not consistently positive (last 3yr): [-1356, -1405, -489]
+ASAHIINDIA: debt/equity 0.54 > 0.5; ROCE 11.5% < 15.0%
+ASHOKLEY: debt/equity 4.85 > 0.5; interest coverage 2.2x < 3.0x; ROCE 13.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-6258, 128, -4895]
+ASTERDM: debt/equity 0.76 > 0.5; ROCE 11.6% < 15.0%
+ATHERENERG: interest coverage -5.0x < 3.0x; ROCE 1.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-871, -268, -721]
+ATUL: ROCE 14.9% < 15.0%
+AUROPHARMA: ROCE 12.9% < 15.0%
+AIIL: debt/equity: no data; ROCE 13.3% < 15.0%
+AXISBANK: debt/equity: no data; ROCE 6.2% < 15.0%; operating cash flow not consistently positive (last 3yr): [-5555, 44384, -8637]
+AZAD: ROCE 11.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-7, 54, -119]
+BEML: ROCE 7.7% < 15.0%
+BAGMANE: ROCE 0.0% < 15.0%
+BAJAJ-AUTO: debt/equity 0.72 > 0.5; operating cash flow not consistently positive (last 3yr): [6558, -1406, 2597]
+BAJFINANCE: debt/equity: no data; ROCE 10.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-72760, -67792, -65790]
+BAJAJFINSV: debt/equity 5.91 > 0.5; interest coverage 2.0x < 3.0x; ROCE 10.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-65502, -61750, -55301]
+BAJAJHLDNG: ROCE 11.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [1941, -1957, 4780]
+BAJAJHFL: debt/equity: no data; ROCE: no data; operating cash flow not consistently positive (last 3yr): [-14600, -17075, -19895]
+BALKRISIND: debt/equity 0.52 > 0.5; ROCE 11.2% < 15.0%
+BALRAMCHIN: ROCE 9.3% < 15.0%
+BANDHANBNK: debt/equity: no data; ROCE: no data
+BANKBARODA: debt/equity: no data; ROCE 5.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-6274, 34892, 33426]
+BANKINDIA: debt/equity: no data; ROCE 5.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-4437, 18534, 4753]
+MAHABANK: debt/equity: no data; ROCE 6.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [11581, 7628, -11336]
+BATAINDIA: debt/equity 1.12 > 0.5; ROCE 12.7% < 15.0%
+BELRISE: ROCE 14.5% < 15.0%
+BHARATCOAL: interest coverage -3.1x < 3.0x; ROCE: no data; operating cash flow not consistently positive (last 3yr): [1299, 627, -641]
+BDL: ROCE: no data
+BHARATFORG: debt/equity 0.68 > 0.5; ROCE 12.6% < 15.0%
+BHEL: ROCE 9.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [-3713, 2192, 5837]
+BPCL: debt/equity 0.62 > 0.5
+BHARTIARTL: debt/equity 1.26 > 0.5
+BHARTIHEXA: debt/equity 0.82 > 0.5; ROCE: no data
+GROWW: operating cash flow not consistently positive (last 3yr): [885, -962, -21]
+BIOCON: ROCE 3.6% < 15.0%
+BBOX: debt/equity 1.10 > 0.5; operating cash flow not consistently positive (last 3yr): [129, -88, 84]
+FIRSTCRY: interest coverage 2.1x < 3.0x; ROCE 0.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-42, -83, 365]
+BRIGADE: debt/equity 0.92 > 0.5; ROCE 10.5% < 15.0%; operating cash flow not consistently positive (last 3yr): [334, 995, -137]
+BRITANNIA: debt/equity 0.62 > 0.5
+BIRET: debt/equity 0.85 > 0.5; interest coverage 2.1x < 3.0x; ROCE 5.4% < 15.0%
+CESC: debt/equity 1.80 > 0.5; interest coverage 2.6x < 3.0x; ROCE 10.9% < 15.0%
+CIEINDIA: ROCE 14.7% < 15.0%
+CANFINHOME: debt/equity: no data; ROCE: no data; operating cash flow not consistently positive (last 3yr): [-2570, -2255, -2910]
+CANBK: debt/equity: no data; ROCE 6.5% < 15.0%
+CANHLIFE: interest coverage -11.8x < 3.0x; ROCE: no data
+CGCL: debt/equity: no data; ROCE 11.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-3699, -4313, -8728]
+CARBORUNIV: ROCE 10.5% < 15.0%
+CARTRADE: ROCE 11.8% < 15.0%
+CASTROLIND: ROCE: no data
+CEATLTD: debt/equity 0.82 > 0.5
+CENTRALBK: debt/equity: no data; ROCE 5.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-5910, -2460, 2804]
+CHOICEIN: debt/equity 0.67 > 0.5; operating cash flow not consistently positive (last 3yr): [-153, -294, -267]
+CHOLAHLDNG: debt/equity: no data; ROCE 9.8% < 15.0%; operating cash flow not consistently positive (last 3yr): [-35726, -34201, -30033]
+CHOLAFIN: debt/equity: no data; ROCE 9.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-35683, -32413, -30021]
+CUB: debt/equity: no data; ROCE: no data
+CLEANMAX: debt/equity 3.63 > 0.5; interest coverage 1.6x < 3.0x; ROCE 6.2% < 15.0%
+COCHINSHIP: operating cash flow not consistently positive (last 3yr): [-172, -284, -1234]
+COHANCE: ROCE 5.8% < 15.0%
+CONCOR: ROCE 12.6% < 15.0%
+CRAFTSMAN: debt/equity 0.71 > 0.5; ROCE 13.9% < 15.0%
+CREDITACC: debt/equity: no data; ROCE 10.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-4734, 1125, -2770]
+CUPID: operating cash flow not consistently positive (last 3yr): [8, -11, 46]
+CYIENT: debt/equity 0.54 > 0.5; ROCE 12.3% < 15.0%
+DLF: ROCE 6.3% < 15.0%
+DALBHARAT: debt/equity 0.58 > 0.5; ROCE 7.6% < 15.0%
+DATAPATTNS: ROCE: no data; operating cash flow not consistently positive (last 3yr): [139, -90, 80]
+DEEPAKFERT: debt/equity 0.72 > 0.5; ROCE 11.4% < 15.0%
+DEEPAKNTR: ROCE 11.4% < 15.0%
+DELHIVERY: ROCE 1.0% < 15.0%
+DEVYANI: debt/equity 2.23 > 0.5; ROCE 4.8% < 15.0%
+DRREDDY: ROCE 13.0% < 15.0%
+EMBASSY: debt/equity 1.19 > 0.5; interest coverage 2.4x < 3.0x; ROCE 5.6% < 15.0%
+ESCORTS: ROCE 13.9% < 15.0%
+ETERNAL: ROCE 2.5% < 15.0%
+EXIDEIND: ROCE 8.5% < 15.0%
+NYKAA: debt/equity 0.92 > 0.5; operating cash flow not consistently positive (last 3yr): [0, 467, 644]
+FEDERALBNK: debt/equity: no data; ROCE 6.4% < 15.0%
+FACT: debt/equity 2.79 > 0.5; interest coverage 0.4x < 3.0x; ROCE 8.7% < 15.0%
+FSL: debt/equity 0.60 > 0.5
+FIVESTAR: debt/equity: no data; operating cash flow not consistently positive (last 3yr): [-271, -476, -951]
+FORTIS: ROCE 13.4% < 15.0%
+FRACTAL: ROCE 12.6% < 15.0%
+GAIL: ROCE 9.7% < 15.0%
+GVT&D: debt/equity 0.89 > 0.5
+GMRAIRPORT: debt/equity: no data; interest coverage 1.6x < 3.0x; ROCE 11.6% < 15.0%
+GABRIEL: debt/equity 0.60 > 0.5
+GRSE: ROCE: no data; operating cash flow not consistently positive (last 3yr): [-707, 16, -290]
+GICRE: operating cash flow not consistently positive (last 3yr): [-212, 1976, 466]
+GILLETTE: ROCE: no data
+GLENMARK: operating cash flow not consistently positive (last 3yr): [-265, -828, 3445]
+GODREJIND: debt/equity 5.05 > 0.5; interest coverage 0.9x < 3.0x; ROCE 8.2% < 15.0%; operating cash flow not consistently positive (last 3yr): [-4284, -5151, -8855]
+GODREJPROP: debt/equity 1.03 > 0.5; interest coverage -2.8x < 3.0x; ROCE 7.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-693, -2242, -2003]
+GRAPHITE: ROCE 4.6% < 15.0%
+GRASIM: debt/equity 2.39 > 0.5; interest coverage 2.4x < 3.0x; ROCE 8.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-10719, -17170, -17810]
+FLUOROCHEM: ROCE 9.6% < 15.0%
+GMDCLTD: ROCE 10.8% < 15.0%
+HDBFS: debt/equity: no data; ROCE 9.8% < 15.0%; operating cash flow not consistently positive (last 3yr): [-6851, -16736, -13626]
+HDFCBANK: debt/equity: no data; ROCE 7.0% < 15.0%
+HDFCLIFE: ROCE 10.3% < 15.0%
+HEGAM: ROCE 8.3% < 15.0%
+HFCL: ROCE 10.8% < 15.0%; operating cash flow not consistently positive (last 3yr): [-45, 396, -378]
+HINDALCO: debt/equity 0.71 > 0.5; ROCE 13.2% < 15.0%
+HINDPETRO: debt/equity 1.40 > 0.5; interest coverage 2.4x < 3.0x
+POWERINDIA: ROCE: no data
+HOMEFIRST: debt/equity: no data; ROCE: no data; operating cash flow not consistently positive (last 3yr): [-1908, -2196, -1940]
+HONAUT: ROCE: no data
+HUDCO: debt/equity: no data; ROCE 8.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [-10287, -31421, -33912]
+ICICIBANK: debt/equity: no data; ROCE 7.2% < 15.0%
+ICICILIFE: ROCE 10.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [-7315, -9408, -5355]
+ICICIGI: ROCE: no data
+ICICIAMC: ROCE 1.0% < 15.0%
+IDBI: debt/equity: no data; ROCE 5.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-1252, 25796, 16762]
+IDFCFIRSTB: debt/equity: no data; ROCE 6.0% < 15.0%
+IFCI: debt/equity: no data; ROCE 4.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [12, -984, 280]
+IIFL: debt/equity: no data; ROCE 10.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-8716, -4781, -13976]
+IRB: debt/equity 0.94 > 0.5; interest coverage 2.6x < 3.0x; ROCE 7.5% < 15.0%
+IRCON: debt/equity 0.87 > 0.5; interest coverage 2.0x < 3.0x; ROCE 9.3% < 15.0%; operating cash flow not consistently positive (last 3yr): [-79, -1110, -618]
+ITCHOTELS: ROCE 11.2% < 15.0%
+ITI: debt/equity 0.59 > 0.5; interest coverage 0.4x < 3.0x; ROCE 2.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [974, -135, -33]
+INDIACEM: ROCE 1.2% < 15.0%; operating cash flow not consistently positive (last 3yr): [344, -256, -27]
+INDIANB: debt/equity: no data; ROCE 6.3% < 15.0%; operating cash flow not consistently positive (last 3yr): [-8617, 17396, 18815]
+IOC: debt/equity 0.60 > 0.5
+IOB: debt/equity: no data; ROCE 6.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [-1119, 2647, 4780]
+IRFC: debt/equity: no data; ROCE: no data; operating cash flow not consistently positive (last 3yr): [7914, 8230, -27026]
+IREDA: debt/equity: no data; ROCE 8.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-11100, -14460, -14477]
+INDUSTOWER: debt/equity 0.56 > 0.5
+INDUSINDBK: debt/equity: no data; ROCE 5.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-16925, 18278, 993]
+INDIGO: debt/equity 17.47 > 0.5; interest coverage 1.8x < 3.0x; ROCE 5.2% < 15.0%
+IKS: debt/equity 1.78 > 0.5
+JBMA: debt/equity 1.78 > 0.5; interest coverage 2.2x < 3.0x; operating cash flow not consistently positive (last 3yr): [205, 394, -60]
+JSWENERGY: debt/equity 2.25 > 0.5; interest coverage 1.7x < 3.0x; ROCE 8.2% < 15.0%
+JSWINFRA: ROCE 13.6% < 15.0%
+JSWSTEEL: debt/equity 0.62 > 0.5; ROCE 11.0% < 15.0%
+JPPOWER: ROCE 7.0% < 15.0%
+JINDALSAW: ROCE 10.4% < 15.0%
+JUBLFOOD: debt/equity 1.95 > 0.5; ROCE 14.8% < 15.0%
+JUBLINGREA: ROCE 11.4% < 15.0%
+JWL: debt/equity 0.54 > 0.5; ROCE 9.1% < 15.0%; operating cash flow not consistently positive (last 3yr): [-19, 104, 9]
+KAYNES: ROCE 12.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [88, -82, -600]
+KEC: debt/equity 1.04 > 0.5; interest coverage 2.1x < 3.0x; operating cash flow not consistently positive (last 3yr): [311, 419, -414]
+KIRLOSENG: debt/equity 1.50 > 0.5; interest coverage 2.8x < 3.0x; ROCE 14.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-469, -739, 932]
+KIMS: debt/equity 0.90 > 0.5; ROCE 9.5% < 15.0%
+LTF: debt/equity: no data; ROCE 8.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [686, -16587, -14189]
+LENSKART: ROCE 8.1% < 15.0%
+LICI: operating cash flow not consistently positive (last 3yr): [26548, -9721, -26211]
+M&MFIN: debt/equity: no data; ROCE 8.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-18449, -15602, -12772]
+M&M: debt/equity 1.57 > 0.5; operating cash flow not consistently positive (last 3yr): [-5630, 3176, 11657]
+MANAPPURAM: debt/equity: no data; ROCE 8.2% < 15.0%; operating cash flow not consistently positive (last 3yr): [-3450, -467, -20238]
+MRPL: debt/equity 0.60 > 0.5
+MANKIND: ROCE 13.5% < 15.0%
+MEESHO: interest coverage -124.8x < 3.0x; ROCE 1.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [220, 539, -3875]
+MSUMI: ROCE: no data
+NBCC: operating cash flow not consistently positive (last 3yr): [-6, 661, 439]
+NHPC: debt/equity 1.31 > 0.5; interest coverage 3.0x < 3.0x; ROCE 5.8% < 15.0%
+NUVAMA: debt/equity 2.91 > 0.5; interest coverage 2.5x < 3.0x; operating cash flow not consistently positive (last 3yr): [-1658, -373, -3014]
+OIL: debt/equity 0.65 > 0.5; ROCE 11.5% < 15.0%
+OLAELEC: debt/equity 0.59 > 0.5; interest coverage -3.2x < 3.0x; ROCE 10.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-633, -2391, -775]
+ONESOURCE: ROCE 0.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-107, -68, 9]
+POLICYBZR: ROCE 10.3% < 15.0%; operating cash flow not consistently positive (last 3yr): [9, -183, 41]
+PGEL: ROCE 10.3% < 15.0%; operating cash flow not consistently positive (last 3yr): [188, -77, 70]
+PNBHOUSING: debt/equity: no data; ROCE 9.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [-4662, -8057, -8984]
+PTCIL: ROCE 8.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-96, 14, -69]
+PARADEEP: debt/equity 1.38 > 0.5; operating cash flow not consistently positive (last 3yr): [1437, 1648, -1012]
+PHOENIXLTD: debt/equity 0.67 > 0.5; ROCE 12.4% < 15.0%
+PINELABS: ROCE 4.2% < 15.0%; operating cash flow not consistently positive (last 3yr): [-229, 50, 395]
+PIRAMALFIN: debt/equity: no data; ROCE 6.5% < 15.0%; operating cash flow not consistently positive (last 3yr): [-1928, -8119, -15892]
+PPLPHARMA: debt/equity 0.72 > 0.5; ROCE 2.5% < 15.0%
+POLYMED: ROCE 12.5% < 15.0%
+RBLBANK: debt/equity: no data; ROCE 5.8% < 15.0%; operating cash flow not consistently positive (last 3yr): [4955, -829, 7578]
+RECLTD: debt/equity: no data; ROCE 9.7% < 15.0%; operating cash flow not consistently positive (last 3yr): [-57723, -39064, 5972]
+RHIM: ROCE 6.5% < 15.0%
+RKFORGE: debt/equity 0.64 > 0.5; ROCE 5.6% < 15.0%
+REDINGTON: debt/equity 0.59 > 0.5
+RELIANCE: ROCE 10.3% < 15.0%
+RPOWER: debt/equity 0.86 > 0.5; interest coverage 1.4x < 3.0x; ROCE 6.1% < 15.0%
+SRF: ROCE 14.6% < 15.0%
+SAGILITY: ROCE 13.4% < 15.0%
+SAMMAANCAP: debt/equity: no data; ROCE 4.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [140, 8772, -7466]
+SANSERA: ROCE 14.5% < 15.0%
+SCHNEIDER: debt/equity 0.68 > 0.5; ROCE: no data
+SCI: ROCE 13.9% < 15.0%
+SHREECEM: ROCE 10.3% < 15.0%
+SHRIRAMFIN: debt/equity: no data; ROCE 11.5% < 15.0%; operating cash flow not consistently positive (last 3yr): [-31101, -43652, -13281]
+SHYAMMETL: ROCE 13.0% < 15.0%
+SIEMENS: operating cash flow not consistently positive (last 3yr): [1400, 1655, -535]
+SOBHA: interest coverage 2.3x < 3.0x; ROCE 6.9% < 15.0%
+SONACOMS: ROCE 14.2% < 15.0%
+SBIN: debt/equity: no data; ROCE 6.1% < 15.0%
+SAIL: ROCE 7.9% < 15.0%
+SUNDARMFIN: debt/equity: no data; ROCE 9.4% < 15.0%; operating cash flow not consistently positive (last 3yr): [-8488, -8985, -5892]
+TATACONSUM: ROCE 9.2% < 15.0%
+TATAINVEST: ROCE 1.6% < 15.0%
+TECHNOE: ROCE 14.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [-198, 453, -590]
+TEGA: debt/equity 3.65 > 0.5; interest coverage 1.6x < 3.0x; ROCE 8.1% < 15.0%
+NIACL: interest coverage -399.4x < 3.0x; ROCE 4.3% < 15.0%; operating cash flow not consistently positive (last 3yr): [-4672, -3390, -4532]
+THERMAX: debt/equity 0.53 > 0.5; ROCE 13.9% < 15.0%
+TITAGARH: ROCE 10.9% < 15.0%; operating cash flow not consistently positive (last 3yr): [86, -97, 322]
 TITAN: debt/equity 1.51 > 0.5; operating cash flow not consistently positive (last 3yr): [1695, -541, 5590]
+TORNTPHARM: debt/equity 0.77 > 0.5
+UPL: debt/equity 0.98 > 0.5; interest coverage 2.8x < 3.0x; ROCE 10.1% < 15.0%
+ULTRACEMCO: ROCE 12.7% < 15.0%
+URBANCO: interest coverage -35.0x < 3.0x; ROCE 1.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-86, 55, -99]
+VTL: ROCE 8.6% < 15.0%; operating cash flow not consistently positive (last 3yr): [-1055, 1644, 1108]
+VISL: debt/equity 0.80 > 0.5; interest coverage 0.6x < 3.0x; ROCE 1.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [0, 0]
+VOGL: ROCE 1.0% < 15.0%; operating cash flow not consistently positive (last 3yr): [-9]
+IDEA: debt/equity: no data; interest coverage 0.9x < 3.0x; ROCE 10.0% < 15.0%
+WOCKPHARMA: ROCE 7.5% < 15.0%; operating cash flow not consistently positive (last 3yr): [219, -22, 390]
