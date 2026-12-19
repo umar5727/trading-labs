@@ -1,0 +1,83 @@
+{
+  "_comment": "Copy this file to config.json and fill in your values.",
+
+  "account": {
+    "budget_inr": 25000,
+    "cash_buffer_pct": 20,
+    "max_position_pct": 40,
+    "max_open_positions": 4,
+    "max_loss_per_trade_inr": 250,
+    "max_daily_loss_inr": 750,
+    "max_weekly_loss_inr": 1500
+  },
+
+  "risk": {
+    "risk_per_trade_pct": 1.0,
+    "max_risk_per_trade_pct": 1.5,
+    "min_reward_risk": 2.0,
+    "require_stop": true,
+    "max_trades_per_week": 5,
+    "cooldown_hours": 4
+  },
+
+  "strategy": {
+    "style": "swing",
+    "universe": "nifty500",
+    "product": "CNC",
+    "allow_intraday": false,
+    "max_holding_days": 20,
+    "min_holding_days": 2
+  },
+
+  "filters": {
+    "min_price_inr": 50,
+    "max_price_inr": 5000,
+    "min_daily_turnover_cr": 5,
+    "exclude_series": ["BE", "BZ", "SM", "ST"],
+    "exclude_sectors": ["Banks", "Financial Services", "Insurance", "NBFC"],
+    "halal_screen": true
+  },
+
+  "fundamental": {
+    "max_debt_equity": 0.5,
+    "min_interest_coverage": 3.0,
+    "min_roce_pct": 15.0,
+    "require_positive_ocf": true,
+    "max_net_debt_ebitda": 2.0
+  },
+
+  "swing_strategies": {
+    "breakout_20d": { "enabled": true, "volume_confirm_x": 1.5 },
+    "breakout_52w": { "enabled": true, "volume_confirm_x": 2.0 },
+    "ema_crossover": { "enabled": true, "fast_ema": 20, "slow_ema": 50 },
+    "nr7_breakout":  { "enabled": true, "volume_confirm_x": 1.5 },
+    "pullback_ema20": { "enabled": true }
+  },
+
+  "intraday_strategies": {
+    "orb_15min": { "enabled": true, "volume_confirm_x": 1.5 }
+  },
+
+  "notifications": {
+    "telegram_token": "",
+    "telegram_chat_id": "",
+    "notify_on_signal": true,
+    "notify_on_exit": true
+  },
+
+  "broker": {
+    "name": "zerodha",
+    "paper": true,
+    "api_key": "",
+    "api_secret": "",
+    "access_token": ""
+  },
+
+  "paths": {
+    "universe": "trader-in/universe.txt",
+    "screened_universe": "screens/screened_universe.txt",
+    "watchlist": "trader-in/watchlist.json",
+    "journal_db": "journal/trades.db",
+    "log_dir": "logs/"
+  }
+}
