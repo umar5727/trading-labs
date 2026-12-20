@@ -3,8 +3,10 @@ import type { AppState, Signal, Trade, TradeFormData } from './types'
 import { MOCK_STATE } from './mock'
 
 const BASE = '/api'
-// Set to false once the FastAPI backend (backend/main.py) is running on port 8766
-const USE_MOCK = true
+// Live mode: the FastAPI backend (backend/main.py) runs on port 8766, and
+// Vite proxies /api to it (see vite.config.ts). Flip to true only for offline
+// mock development.
+const USE_MOCK = false
 
 async function get<T>(path: string, fallback: T): Promise<T> {
   if (USE_MOCK) return fallback
@@ -82,5 +84,9 @@ export async function addTrade(
     onMockAdd(trade)
     return { ok: true, message: 'Trade saved (mock)' }
   }
-  return post('/trades', form, { ok: false, message: 'Backend not connected' })
+  // Live path: POST to the backend, then surface the saved trade locally so
+  // the Journal view and KPIs update without waiting for the next poll.
+  const res = await post('/trades', form, { ok: false, message: 'Backend not connected' })
+  if (res.ok && res.trade) onMockAdd(res.trade as Trade)
+  return res
 }

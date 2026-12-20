@@ -72,13 +72,39 @@ EXCLUDED_INDUSTRIES = {
     "insurance", "life insurance", "general insurance",
     "housing finance", "microfinance",
     "stock broker", "investment banking",
-    "asset management",
-    "diversified financials",
+    "asset management", "mutual fund",
+    "diversified financials", "capital markets",
+    "credit rating", "wealth", "lending",
+    "exchange", "investments",
 }
 
 # Halal screening thresholds (Shariah-compliant investing — AAOIFI standard approximations)
 HALAL_MAX_DEBT_PCT   = 33.0   # total debt / market cap < 33%
 HALAL_MAX_INT_INC_PCT = 5.0   # interest/non-operating income / total revenue < 5%
+
+# Financial-sector Nifty 500 members whose business is money, credit, insurance
+# or market infrastructure (banks, NBFCs, insurers, AMCs, exchanges, registrars,
+# rating agencies, wealth platforms). screener.in does not expose a sector label
+# to anonymous users, so exclusion is enforced by symbol. Trim to your policy.
+EXCLUDED_SYMBOLS = {
+    # banks
+    "HDFCBANK", "ICICIBANK", "SBIN", "KOTAKBANK", "AXISBANK", "PNB", "BANKBARODA",
+    "CANBK", "INDUSINDBK", "IDFCFIRSTB", "AUBANK", "FEDERALBNK", "BANDHANBNK",
+    "BANKINDIA", "UNIONBANK", "BANKOFMAH", "IOB", "INDIANB", "CSBBANK", "JKBANK",
+    "KARURVYSYA", "DCBBANK", "CITYUNION",
+    # NBFC / housing finance / consumer credit
+    "BAJFINANCE", "BAJAJFINSV", "SHRIRAMFIN", "CHOLAFIN", "LTF", "MUTHOOTFIN",
+    "PFC", "RECLTD", "IRFC", "HUDCO", "LICHSGFIN", "PNBHOUSING", "AAVAS",
+    "MANAPPURAM", "FIVESTAR", "CREDITACC", "HOMEFIRST", "APTUS",
+    # insurance
+    "LICI", "SBILIFE", "HDFCLIFE", "ICICIPRU", "ICICIGI", "STARHEALTH", "GICRE",
+    "NIACL", "POLICYBZR", "GODIGIT",
+    # AMCs / wealth / RTAs / brokers
+    "HDFCAMC", "UTIAMC", "ABSLAMC", "NAM-INDIA", "CAMS", "KFINTECH", "ANANDRATHI",
+    "360ONE", "MOTILALOFS", "ANGELONE", "IIFLSEC",
+    # exchanges / market infrastructure / rating agencies
+    "BSE", "MCX", "IEX", "CDSL", "CRISIL", "ICRA", "CAREERP",
+}
 
 
 class ScreenError(Exception):
@@ -229,16 +255,21 @@ def _section_rows(html: str, section_id: str) -> dict[str, list[float]]:
 
 
 def _find_industry(html: str) -> str:
-    """Extract industry from screener.in page."""
-    m = re.search(r'/industry/[^"\']+["\']>\s*([^<]+?)\s*<', html, re.IGNORECASE)
-    if m:
-        return m.group(1).strip()
+    """Sector label: screener.in hides it behind index memberships for anonymous
+    users, so leave it empty rather than return a bogus label like '59 indices'.
+    Financial-sector exclusion is enforced via EXCLUDED_SYMBOLS instead."""
     return ""
 
 
 def _find_name(html: str) -> str:
-    m = re.search(r'<h1[^>]*>\s*([^<\n]+?)\s*</h1>', html, re.IGNORECASE)
-    return m.group(1).strip() if m else ""
+    """Company name: the text span inside the page's <h1> (logo markup precedes it)."""
+    for m in re.finditer(r'<h1[^>]*>(.*?)</h1>', html, re.DOTALL):
+        spans = re.findall(r'<span[^>]*>(.*?)</span>', m.group(1), re.DOTALL)
+        texts = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', s)).strip() for s in spans]
+        candidates = [t for t in texts if len(t) > 2 and 'http' not in t and not t.isspace()]
+        if candidates:
+            return max(candidates, key=len)
+    return ""
 
 
 def parse_screener_metrics(html: str, symbol: str) -> dict:
@@ -331,8 +362,13 @@ def screen_metrics(
     """
     fails: list[str] = []
 
+    sym = str(metrics.get("symbol", "")).upper()
+    if sym in EXCLUDED_SYMBOLS:
+        fails.append("excluded sector: financial company (curated list)")
+        return False, fails
+
     industry = metrics.get("industry", "")
-    if is_excluded_sector(industry):
+    if industry and is_excluded_sector(industry):
         fails.append(f"excluded sector: {industry}")
         return False, fails
 
