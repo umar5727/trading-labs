@@ -137,9 +137,47 @@ export default function Dashboard({ state, onRefresh }: { state: AppState; onRef
               label="Last Scan"
               value={state.last_scan ? relTime(state.last_scan) : '—'}
             />
+            {state.last_daily_run && (
+              <StatRow
+                label="Last daily run"
+                value={`${state.last_daily_run.opened} opened · ${state.last_daily_run.closed} closed`}
+              />
+            )}
           </div>
         </div>
       </div>
+
+      {/* ── Open paper positions ── */}
+      {(state.positions?.length ?? 0) > 0 && (
+        <div className="bg-surface-800 rounded-xl border border-surface-700">
+          <div className="flex items-center justify-between px-4 py-3 border-b border-surface-700">
+            <span className="text-sm font-medium text-slate-200">Open Paper Positions</span>
+            <span className="text-xs text-slate-500">{state.positions.length} holding</span>
+          </div>
+          <div className="divide-y divide-surface-700/50">
+            {state.positions.map((p, i) => {
+              const heldDays = Math.max(0, Math.floor((Date.now() - new Date(p.opened_at).getTime()) / 86400000))
+              return (
+                <div key={i} className="flex items-center justify-between px-4 py-3 hover:bg-surface-700/30 transition-colors">
+                  <div className="flex items-center gap-3">
+                    <span className="font-medium text-slate-100">{p.symbol}</span>
+                    <span className="text-xs bg-brand-500/15 text-brand-500 px-2 py-0.5 rounded">
+                      {p.setup.replace(/_/g, ' ')}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-6 text-right text-xs">
+                    <div><div className="text-slate-500">Entry</div><div className="text-slate-200">₹{p.entry_price.toFixed(2)}</div></div>
+                    <div><div className="text-slate-500">Stop</div><div className="text-red-400">₹{p.stop_loss.toFixed(2)}</div></div>
+                    <div><div className="text-slate-500">Target</div><div className="text-brand-500">₹{p.target.toFixed(2)}</div></div>
+                    <div className="hidden sm:block"><div className="text-slate-500">Size</div><div className="text-slate-200">{p.volume} sh</div></div>
+                    <div className="hidden md:block"><div className="text-slate-500">Held</div><div className="text-slate-200">{heldDays}d / {p.max_holding_days}d</div></div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      )}
 
       {/* ── Today's signals ── */}
       <div className="bg-surface-800 rounded-xl border border-surface-700">

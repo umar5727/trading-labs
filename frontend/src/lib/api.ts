@@ -1,5 +1,5 @@
 /// <reference types="vite/client" />
-import type { AppState, Signal, Trade, TradeFormData } from './types'
+import type { AppState, Signal, Trade, TradeFormData, BacktestPayload } from './types'
 import { MOCK_STATE } from './mock'
 
 const BASE = '/api'
@@ -50,11 +50,30 @@ export async function runScreener(): Promise<{ ok: boolean; message?: string }> 
   return post('/screen', {}, { ok: true, message: 'Screener started' })
 }
 
-/** Save a manually-entered trade. In mock mode, appends to local state only. */
+export async function fetchBacktest(): Promise<BacktestPayload> {
+  return get('/backtest/latest', { ok: false })
+}
+
+export async function startBacktest(
+  setup: string,
+  days: number,
+): Promise<{ ok: boolean; message?: string }> {
+  return post('/backtest', { setup, days }, { ok: false, message: 'Backend not connected' })
+}
+
+export async function startDailyRun(
+  screen: boolean,
+): Promise<{ ok: boolean; message?: string }> {
+  return post('/daily-run', { screen }, { ok: false, message: 'Backend not connected' })
+}
+
+interface AddTradeResponse { ok: boolean; message?: string; trade?: Trade }
+
+/** Save a manually-entered trade. Appends locally on success so the UI updates. */
 export async function addTrade(
   form: TradeFormData,
   onMockAdd: (t: Trade) => void
-): Promise<{ ok: boolean; message?: string }> {
+): Promise<AddTradeResponse> {
   if (USE_MOCK) {
     const ep = parseFloat(form.entry_price) || 0
     const xp = parseFloat(form.exit_price)  || 0
@@ -86,7 +105,8 @@ export async function addTrade(
   }
   // Live path: POST to the backend, then surface the saved trade locally so
   // the Journal view and KPIs update without waiting for the next poll.
-  const res = await post('/trades', form, { ok: false, message: 'Backend not connected' })
-  if (res.ok && res.trade) onMockAdd(res.trade as Trade)
+  const res = await post<AddTradeResponse>(
+    '/trades', form, { ok: false, message: 'Backend not connected' })
+  if (res.ok && res.trade) onMockAdd(res.trade)
   return res
 }

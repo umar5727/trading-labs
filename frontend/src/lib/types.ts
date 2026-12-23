@@ -72,6 +72,30 @@ export interface EquityPoint {
   equity: number
 }
 
+export interface PaperPosition {
+  symbol: string
+  exchange: string
+  setup: string
+  signal_id: string
+  entry_price: number
+  stop_loss: number
+  target: number
+  volume: number
+  opened_at: string
+  stop_pct: number
+  target_pct: number
+  max_holding_days: number
+  risk_inr: number
+}
+
+export interface DailyRunStatus {
+  at: string
+  signals: number
+  opened: number
+  closed: number
+  open_positions: number
+}
+
 export interface AppState {
   kpis: KPIs
   signals: Signal[]
@@ -81,6 +105,59 @@ export interface AppState {
   connected: boolean
   mode: string
   last_scan: string | null
+  positions: PaperPosition[]
+  last_daily_run: DailyRunStatus | null
+}
+
+// ── Backtest payload shapes (mirror tools/backtest.py output) ──
+
+export interface BacktestTrade {
+  symbol: string
+  setup: string
+  entry: number
+  exit: number
+  stop: number
+  target: number
+  outcome: 'tp' | 'sl' | 'timeout'
+  pnl_per_share: number
+  r: number
+  holding_days: number
+  entry_ts: number
+  exit_ts: number
+}
+
+export interface BacktestMetrics {
+  total: number
+  wins: number
+  losses: number
+  win_rate_pct: number
+  profit_factor: number
+  avg_r: number
+  avg_winner_r?: number
+  avg_loser_r?: number
+  max_dd_r: number
+  sharpe: number
+  total_r: number
+  est_charges_inr: number
+  outcomes: { tp: number; sl: number; timeout: number }
+  avg_holding_days: number
+}
+
+export interface BacktestSetupResult {
+  setup: string
+  params: { stop_pct: number; target_pct: number; max_holding_days: number }
+  backtest_days: number
+  symbols_tested: number
+  total_signals: number
+  metrics: BacktestMetrics
+  trades: BacktestTrade[]
+}
+
+export interface BacktestPayload {
+  ok: boolean
+  file?: string
+  result?: Record<string, BacktestSetupResult>
+  message?: string
 }
 
 // Form type for adding a trade from the UI

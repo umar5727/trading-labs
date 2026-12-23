@@ -550,6 +550,13 @@ def run(
 
 
 def main() -> None:
+    # Windows consoles default to a charmap codec that cannot print some
+    # Unicode characters in fail reasons; degrade instead of crashing.
+    try:
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+    except (AttributeError, OSError):
+        pass
     ap = argparse.ArgumentParser(
         description="Fundamental screener for NSE equities",
         formatter_class=argparse.RawDescriptionHelpFormatter,

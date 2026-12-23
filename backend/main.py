@@ -43,6 +43,7 @@ from pydantic import BaseModel
 
 from core.journal import Journal
 from core.config import load as load_cfg
+from core import paper as paperbook
 
 logging.basicConfig(
     level=logging.INFO,
@@ -281,6 +282,8 @@ async def state() -> dict:
             "trades":      _normalise_trades(all_trades),
             "screened":    _screened_stocks(),
             "equity_curve": equity_curve,
+            "positions":   paperbook.load(j),
+            "last_daily_run": j.kv_get("last_daily_run"),
         }
     finally:
         j.close()
@@ -427,7 +430,7 @@ async def run_screen(body: ScreenBody) -> dict:
 
 
 class BacktestBody(BaseModel):
-    setup: str = "breakout_20d"
+    setup: str = "breakout_20d"      # a single setup name, or "all"
     symbols: list[str] = []
     days: int = 365
     universe: str = ""
@@ -439,8 +442,11 @@ async def run_backtest_endpoint(body: BacktestBody) -> dict:
     bt_script = ROOT / "tools" / "backtest.py"
     if not bt_script.exists():
         return {"ok": False, "message": "Backtest engine not built yet."}
-    cmd = [sys.executable, str(bt_script),
-           "--setup", body.setup, "--days", str(body.days)]
+    cmd = [sys.executable, str(bt_script), "--days", str(body.days)]
+    if body.setup == "all":
+        cmd.append("--all-setups")
+    else:
+        cmd += ["--setup", body.setup]
     if body.symbols:
         cmd += ["--symbol"] + body.symbols
     elif body.universe:
@@ -454,6 +460,45 @@ async def run_backtest_endpoint(body: BacktestBody) -> dict:
         return {"ok": True, "message": "Backtest started. Check logs/backtest.log for progress."}
     except Exception as e:
         return {"ok": False, "message": str(e)}
+
+
+class DailyRunBody(BaseModel):
+    screen: bool = False
+    symbols: list[str] = []
+    flatten: bool = False
+
+
+@app.post("/api/daily-run")
+async def run_daily(body: DailyRunBody) -> dict:
+    """Launch tools/daily_run.py as a background process (no notifications)."""
+    script = ROOT / "tools" / "daily_run.py"
+    if not script.exists():
+        return {"ok": False, "message": "Daily runner not built yet."}
+    cmd = [sys.executable, str(script)]
+    if body.screen:
+        cmd.append("--screen")
+    if body.symbols:
+        cmd += ["--symbols"] + body.symbols
+    if body.flatten:
+        cmd.append("--flatten")
+    try:
+        subprocess.Popen(
+            cmd, cwd=str(ROOT),
+            stdout=open(ROOT / "logs" / "daily_run_http.log", "w"),
+            stderr=subprocess.STDOUT,
+        )
+        return {"ok": True, "message": "Daily run started. Check logs/daily_run.log for progress."}
+    except Exception as e:
+        return {"ok": False, "message": str(e)}
+
+
+@app.get("/api/paper/positions")
+async def paper_positions() -> dict:
+    j = _journal()
+    try:
+        return {"ok": True, "positions": paperbook.load(j)}
+    finally:
+        j.close()
 
 
 # ── entry point ───────────────────────────────────────────────────────────────

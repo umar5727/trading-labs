@@ -157,4 +157,6 @@ export const MOCK_STATE: AppState = {
   ],
 
   equity_curve: buildEquityCurve(45),
+  positions: [],
+  last_daily_run: null,
 }

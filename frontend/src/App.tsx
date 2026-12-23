@@ -6,8 +6,9 @@ import Dashboard from './views/Dashboard'
 import Signals   from './views/Signals'
 import Screener  from './views/Screener'
 import Journal   from './views/Journal'
+import Backtest  from './views/Backtest'
 
-const TABS = ['Dashboard', 'Signals', 'Screener', 'Journal'] as const
+const TABS = ['Dashboard', 'Signals', 'Screener', 'Journal', 'Backtest'] as const
 type Tab = typeof TABS[number]
 
 const TAB_ICONS: Record<typeof TABS[number], string> = {
@@ -15,6 +16,7 @@ const TAB_ICONS: Record<typeof TABS[number], string> = {
   Signals:   '⬥',
   Screener:  '⬡',
   Journal:   '◉',
+  Backtest:  '⬒',
 }
 
 export default function App() {
@@ -126,6 +128,7 @@ export default function App() {
         {tab === 'Signals'   && <Signals   signals={state.signals} />}
         {tab === 'Screener'  && <Screener  stocks={state.screened} />}
         {tab === 'Journal'   && <Journal   trades={state.trades} kpis={state.kpis} onTradeAdded={handleTradeAdded} />}
+        {tab === 'Backtest'  && <Backtest  />}
       </main>
 
       <footer className="text-center text-xs text-slate-700 py-2 border-t border-surface-800">
